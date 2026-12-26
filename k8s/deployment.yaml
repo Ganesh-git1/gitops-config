@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitops-cicd-app
+  labels:
+    app: gitops-cicd-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gitops-cicd-app
+  template:
+    metadata:
+      labels:
+        app: gitops-cicd-app
+    spec:
+      containers:
+        - name: gitops-cicd-app
+          image: 585173836093.dkr.ecr.us-east-1.amazonaws.com/gitops-cicd-app:b5779e3eb9f5881f3d6ad900ae041b120bfa57e6
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
