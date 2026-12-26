@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: gitops-cicd-app
-          image: 585173836093.dkr.ecr.us-east-1.amazonaws.com/gitops-cicd-app:b5779e3eb9f5881f3d6ad900ae041b120bfa57e6
+          image: 585173836093.dkr.ecr.us-east-1.amazonaws.com/gitops-cicd-app:a2ac8a2aa7511091c57bddfa63a2dc8c291990df
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
